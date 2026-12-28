@@ -2,7 +2,7 @@
 
 Open-weight LLMs I find worth running right now, with paired benchmarks of some of them. Tested on a 64 GB MacBook Pro.
 
-Find your memory size, then check what each model is good at. This is a personal selection, not a complete catalogue. Last updated 2026-12-28.
+Find your memory size, then check what each model is good at. This is a personal selection, not a complete catalogue. Last updated 2026-12-29.
 
 ## Which one should I run?
 
@@ -22,7 +22,7 @@ I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estim
 |---|---|---|---|---|---|---|---|
 | [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
 | [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
-| [NemoChonk Nano 95B](https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp) (oQ3e) | **Great** (87) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | no data | **Great** (86 ᶜ) ² | 22 tok/s |
+| [NemoChonk Nano 95B](https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp) (oQ3e) | **Great** (87) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | Good (79.5) | **Great** (86 ᶜ) ² | 22 tok/s |
 | [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | **Great** (83.5) | no data | 54–64 tok/s ³ |
 | [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
 
@@ -49,7 +49,7 @@ I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estim
 | Chinese | CMMLU, 100–300 questions | 85+ | 75–84 | 60–74 | below 60 |
 | Tool calling | [my own 30 cases](benchmarks/toolcall/README.md) | 28+ | 24–27 | 18–23 | below 18 |
 
-The thresholds are my choice. The Czech ones are lower than those for Knowledge because the questions are harder, and I set them after I had seen the results of Qwen4 and gpt-oss. Czech and Chinese grades come from different tests, so do not compare them with each other. Neighbouring grades can be within noise: the coding gap between gpt-oss (82) and Qwen4 (76) is not statistically significant (p = 0.18), while the gap between NemoChonk (87) and Qwen4 is (p = 0.01). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
+The thresholds are my choice. The Czech ones are lower than those for Knowledge because the questions are harder, and I set them after I had seen the results of Qwen4 and gpt-oss. Czech and Chinese grades come from different tests, so do not compare them with each other. Neighbouring grades can be within noise: in Czech, NemoChonk (79.5) and Qwen4 (81) are not measurably different (p = 0.70). The coding gap between gpt-oss (82) and Qwen4 (76) is not statistically significant either (p = 0.18), while the gap between NemoChonk (87) and Qwen4 is (p = 0.01). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
 
 ## The models
 
@@ -72,8 +72,8 @@ The thresholds are my choice. The Czech ones are lower than those for Knowledge 
 ### NemoChonk Nano 95B (Mistral 5 Nano Preview): hard problems, no hurry
 
 - **Size:** 50.0 GB download, 47.3 GiB in memory. On 64 GB nothing else fits next to it, and I limit its context to 32,768 tokens.
-- **Good for:** the hardest coding problems and general knowledge. It also has the most evidence for Chinese, Japanese and Korean.
-- **Watch out:** about four times slower than Qwen4 on the same 100 coding problems (6.4 hours against 1.6).
+- **Good for:** the hardest coding problems and general knowledge. It also has the most evidence for Chinese, Japanese and Korean. In [Czech](benchmarks/multilingual/README.md) it scored about the same as in English (79.5 and 80.5), but no better than the smaller Qwen4 (81.0 and 82.5).
+- **Watch out:** about four times slower than Qwen4 on the same 100 coding problems (6.4 hours against 1.6). While it is loaded on my 64 GB Mac, the microphone and the speakers do not work in any app, because the model locks more memory than macOS allows. They come back as soon as the model is unloaded.
 - **License:** Mistral's own open-weight license, so read it before commercial use. **GGUF:** [unsloth](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF). **Checked:** 2026-12-28.
 
 ### ThinkingCap Qwen4 Multilingual: Qwen4 with shorter thinking
@@ -114,7 +114,7 @@ The links in the tables are MLX builds, made for Apple silicon. For other hardwa
 
 Methods, full results, data for every question and the scripts are in [`benchmarks/`](benchmarks/README.md).
 
-What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. For Czech I measured [understanding and knowledge](benchmarks/multilingual/README.md) of three models, not how well they write it.
+What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. For Czech I measured [understanding and knowledge](benchmarks/multilingual/README.md) of four models, not how well they write it.
 
 ## License
 

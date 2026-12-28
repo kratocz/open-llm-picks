@@ -4,7 +4,7 @@ Evidence behind the grades in the [main README](../README.md): how I measured, w
 
 ## Setup
 
-- MacBook Pro with M1 Max and 64 GB, oMLX 0.8.7 on 2026-12-19.
+- MacBook Pro with M1 Max and 64 GB. oMLX was 0.8.7 on 2026-12-19 and 0.8.9 on 2026-12-28; I did not record the version on the days between.
 - Benchmarks run by oMLX with its deterministic profile (temperature 0). oMLX picks the same questions for every model, so results can be paired.
 - An answer cut off by the token limit usually counts as wrong. The limit was 8,192 tokens, except LiveCodeBench: 16,384 for most models and 65,536 for gpt-oss.
 - Four questions ran in parallel. "Time per problem" is the total time divided by the number of problems, so a single answer took roughly four times as long.
@@ -76,6 +76,10 @@ I did not measure everything myself. These come from [omlx.ai](https://omlx.ai/b
 My own Qwen4 results (90.4 on MMLU, 94.4 on TruthfulQA) agree with the community ones, which gives me some trust in the rest. The values used for Qwen4 Uncensored oQ6e (vanch007) are MMLU 87.6 and TruthfulQA 87.8, one run each.
 
 Qwen3.5-4B has no grade for knowledge, truthfulness or Chinese, because nearly all its runs were made without thinking: MMLU 64.8 (1,000 questions) and TruthfulQA 68.9 (817), one run each, and CMMLU 71 from two. Without thinking, Qwen4 oQ4e has a median of 74 on MMLU (7 runs) and 75 on CMMLU (1), so the gap is smaller than a comparison with the thinking runs would suggest. Its only MMLU-Pro run with thinking scored 68.5, level with gpt-oss-20b.
+
+## English and Czech
+
+The same 200 questions from MMLU-ProX-Lite in both languages, on 2026-12-28. Qwen4 oQ4e (`high`) scored 82.5 in English and 81.0 in Czech, gpt-oss-20b (`medium`) 70.5 and 63.5. In Czech, Qwen4 beats gpt-oss 40:5 (p < 0.0001). Details and caveats: [`multilingual/`](multilingual/README.md).
 
 ## Tool calling
 

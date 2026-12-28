@@ -71,6 +71,12 @@ def prompt(q, lang):
 def extract(text):
     # Models sometimes translate the marker, which must not count against that language.
     found = re.findall(r"(?:ANSWER|Answer|ODPOVĚĎ|Odpověď|ANTWORT|Antwort)\s*:?[\s*_$(\[{\\a-z]*([A-J])(?![A-Za-z])", text or "")
+    if not found:
+        # No marker: accept a bare letter, a boxed letter, or a bold letter in the last paragraph.
+        text = (text or "").strip()
+        found = (re.findall(r"^\W*([A-J])\W*$", text)
+                 or re.findall(r"\\boxed\{\s*(?:\\text\{)?\s*([A-J])\s*\}", text)
+                 or re.findall(r"\*\*([A-J])(?:[.):][^*]*)?\*\*", text.split("\n\n")[-1]))
     return found[-1] if found else None
 
 
@@ -157,6 +163,8 @@ def rescored(path):
     """Judge the stored replies again, so that a better extract() also fixes old runs."""
     rows, keys = read(path), {}
     for r in rows:
+        if "response" not in r:  # exported file, already judged
+            continue
         if r["lang"] not in keys:
             keys[r["lang"]] = {i: q["answer"] for i, q in load_questions(r["lang"]).items()}
         r["answer"] = extract(r["response"])
@@ -182,9 +190,11 @@ def report(a):
         if x[0] != y[0] and x[1] != y[1]:
             continue
         common = runs[x].keys() & runs[y].keys()
-        b = sum(runs[x][i]["correct"] and not runs[y][i]["correct"] for i in common)
-        c = sum(runs[y][i]["correct"] and not runs[x][i]["correct"] for i in common)
-        print(f"{' '.join(x)} vs {' '.join(y)}: {b}:{c} on {len(common)} questions, p={mcnemar(b, c):.4f}")
+        whole = {i for i in common if "length" not in (runs[x][i]["finish"], runs[y][i]["finish"])}
+        for name, ids in ((f"{' '.join(x)} vs {' '.join(y)}", common), ("  without cut-off answers", whole)):
+            b = sum(runs[x][i]["correct"] and not runs[y][i]["correct"] for i in ids)
+            c = sum(runs[y][i]["correct"] and not runs[x][i]["correct"] for i in ids)
+            print(f"{name}: {b}:{c} on {len(ids)} questions, p={mcnemar(b, c):.4f}")
 
 
 def export(a):

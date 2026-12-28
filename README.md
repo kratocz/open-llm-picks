@@ -55,7 +55,7 @@ The thresholds are my choice. Neighbouring grades can be within noise: the codin
 ### Qwen4-35B-A3B: the all-rounder
 
 - **Size:** 35.2 GB download. In oMLX it takes 21.9 GiB with the n-gram tables left on the SSD.
-- **Good for:** general questions, facts, tool calling, long documents. A 200,000-token prompt ran on 64 GB with an uncensored build of the same model.
+- **Good for:** general questions, facts, tool calling, long documents, and questions in Czech, where it scored about the same as in English. A 200,000-token prompt ran on 64 GB with an uncensored build of the same model.
 - **Watch out:** on hard coding problems it often thinks past the token limit. That cut off 14 of 100 answers at 16,384 tokens.
 - **Which quantization:** oQ4e is enough. In community results, everything from oQ3e (30.9 GB) to oQ8e (62.1 GB) scores the same within noise.
 - **License:** Apache 2.0. **GGUF:** [unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF). **Checked:** 2026-12-28.
@@ -64,7 +64,7 @@ The thresholds are my choice. Neighbouring grades can be within noise: the codin
 
 - **Size:** 12.1 GB download, 11.4 GiB in memory, plus up to about 3 GiB for its full 131,072-token context.
 - **Good for:** coding, agents and tools, and running next to another model.
-- **Watch out:** it is clearly weaker at facts than Qwen4. Languages look like a weak spot too: in community results it scores 74 in Chinese (Qwen4 90) and 58 in Korean (Qwen4 67 and 80, NemoChonk 79). The gpt-oss numbers come from only one to three runs.
+- **Watch out:** it is clearly weaker at facts than Qwen4. Languages look like a weak spot too. On the same 200 questions it scored 70.5 in English and 63.5 in Czech, while Qwen4 scored 82.5 and 81.0 ([details](benchmarks/multilingual/README.md)). In community results it scores 74 in Chinese (Qwen4 90) and 58 in Korean (Qwen4 67 and 80, NemoChonk 79). The community numbers for gpt-oss come from only one to three runs.
 - **Set the effort to `medium`.** With `high`, 6 of my 30 tool-calling cases ran into the token limit; with `medium`, none did.
 - **License:** Apache 2.0. **GGUF:** [ggml-org](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF). **Checked:** 2026-12-28.
 
@@ -110,7 +110,7 @@ The links in the tables are MLX builds, made for Apple silicon. For other hardwa
 
 Methods, full results, data for every question and the scripts are in [`benchmarks/`](benchmarks/README.md).
 
-What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. The tool-calling prompts are in Czech, but no benchmark here measures Czech itself.
+What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. For Czech I measured [understanding and knowledge](benchmarks/multilingual/README.md) of two models, not how well they write it.
 
 ## License
 

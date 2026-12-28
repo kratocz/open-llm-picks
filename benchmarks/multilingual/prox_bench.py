@@ -69,7 +69,8 @@ def prompt(q, lang):
 
 
 def extract(text):
-    found = re.findall(r"ANSWER\s*:?[\s*_$(\[{\\a-z]*([A-J])(?![A-Za-z])", text or "")
+    # Models sometimes translate the marker, which must not count against that language.
+    found = re.findall(r"(?:ANSWER|Answer|ODPOVĚĎ|Odpověď|ANTWORT|Antwort)\s*:?[\s*_$(\[{\\a-z]*([A-J])(?![A-Za-z])", text or "")
     return found[-1] if found else None
 
 
@@ -149,9 +150,21 @@ def mcnemar(b, c):
     return 1.0 if n == 0 else min(1.0, 2 * sum(comb(n, i) for i in range(min(b, c) + 1)) / 2 ** n)
 
 
+def rescored(path):
+    """Judge the stored replies again, so that a better extract() also fixes old runs."""
+    rows, keys = read(path), {}
+    for r in rows:
+        if r["lang"] not in keys:
+            keys[r["lang"]] = {i: q["answer"] for i, q in load_questions(r["lang"]).items()}
+        r["answer"] = extract(r["response"])
+        r["answered"] = r["answer"] is not None
+        r["correct"] = r["answer"] == keys[r["lang"]][r["id"]]
+    return rows
+
+
 def report(a):
     runs = defaultdict(dict)
-    for r in read(a.file):
+    for r in rescored(a.file):
         runs[(r["model"], r["lang"])][r["id"]] = r
     for (model, lang), rows in runs.items():
         v = list(rows.values())
@@ -173,7 +186,7 @@ def report(a):
 
 def export(a):
     with a.out.open("w", encoding="utf-8") as fh:
-        for r in read(a.file):
+        for r in rescored(a.file):
             fh.write(json.dumps({k: v for k, v in r.items() if k not in ("answer", "response")},
                                 separators=(",", ":")) + "\n")
 

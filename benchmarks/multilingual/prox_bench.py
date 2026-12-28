@@ -116,7 +116,8 @@ def run(a):
             todo = [(lang, i) for i in ids for lang in langs if (spec, lang, i) not in done]
             print(f"{spec}: {len(todo)} to do, {len(ids) * len(langs) - len(todo)} done before", flush=True)
             t0, tokens = time.time(), 0
-            with ThreadPoolExecutor(a.parallel) as pool:
+            pool = ThreadPoolExecutor(a.parallel)
+            try:
                 jobs = {pool.submit(ask, spec, lang, questions[lang][i]): (lang, i) for lang, i in todo}
                 for n, job in enumerate(as_completed(jobs), 1):
                     lang, i = jobs[job]
@@ -132,6 +133,8 @@ def run(a):
                     left = (time.time() - t0) / n * (len(todo) - n)
                     print(f"  {n}/{len(todo)} {lang} {i} {'ok' if r['correct'] else 'wrong' if r['answered'] else 'no answer'}"
                           f" {r['completion_tokens']} tok {r['time_s']} s, about {left / 60:.0f} min left", flush=True)
+            finally:
+                pool.shutdown(wait=False, cancel_futures=True)
             if todo:
                 s = time.time() - t0
                 print(f"{spec}: {s:.0f} s, {s / len(todo):.1f} s/question, {tokens / s:.0f} tok/s", flush=True)
@@ -209,7 +212,11 @@ def main():
     p.add_argument("out", type=Path)
     p.set_defaults(func=export)
     a = ap.parse_args()
-    a.func(a)
+    try:
+        a.func(a)
+    except KeyboardInterrupt:
+        print("\nstopped; start the same command again to continue", file=sys.stderr, flush=True)
+        os._exit(130)  # do not wait for requests that are still running
 
 
 if __name__ == "__main__":

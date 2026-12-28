@@ -111,3 +111,10 @@ The links in the tables are MLX builds, made for Apple silicon. For other hardwa
 Methods, full results, data for every question and the scripts are in [`benchmarks/`](benchmarks/README.md).
 
 What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. The tool-calling prompts are in Czech, but no benchmark here measures Czech itself.
+
+## License
+
+- **Scripts** (`*.py`): [MIT](LICENSE).
+- **Everything else**, meaning texts, tables and result data: [CC BY 4.0](LICENSE-CONTENT). You can reuse it if you credit Petr Kratochvíl, link to this repository and the license, and say what you changed.
+
+The models and benchmark datasets have their own licenses.

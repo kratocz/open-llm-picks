@@ -95,12 +95,15 @@ These refuse less. That has a price: the build I tested on TruthfulQA is measura
 
 ⁶ With `reasoning_effort: low`, where the original gpt-oss-20b scored 75.
 
+The two Qwen4 builds come from the same uncensored model. I would take the smaller oQ4e: it saves 13.5 GB, and its lower coding score is not proven on the same 100 problems (11:5 for oQ6e, p = 0.21), although community runs on [omlx.ai](https://omlx.ai/benchmarks/intelligence) point the same way. Take oQ6e if you want an uncensored model mainly for code.
+
 On the same 817 TruthfulQA questions, the original Qwen4 was right and the dsif2012 build wrong 72 times, and the reverse happened 13 times (p < 0.0001). Use the original for facts and an uncensored build only when the original refuses.
 
 ### Tried and dropped
 
 - **Qwen3.5-4B:** 37 of 100 coding problems, and 27 answers ran into the token limit. Fast, but too weak for coding.
 - **ThinkingCap Qwen4 oQ6e:** no better than oQ5e (69 against 72 in coding) and slower.
+- **Qwen4 Uncensored oQ3e (dsif2012):** only 4.3 GB smaller than oQ4e, and in coding clearly behind the vanch007 oQ6e build (69 against 81, 2:14 on the same problems, p = 0.004).
 - **Qwen4 Uncensored oQ6e (chickenscratch):** the slowest of the Qwen4 builds, with no advantage over the vanch007 build.
 
 ## Using a GPU instead of a Mac

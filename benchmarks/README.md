@@ -79,7 +79,7 @@ Qwen3.5-4B has no grade for knowledge, truthfulness or Chinese, because nearly a
 
 ## English and Czech
 
-The same 200 questions from MMLU-ProX-Lite in both languages, on 2026-12-28. Qwen4 oQ4e (`high`) scored 82.5 in English and 81.0 in Czech, gpt-oss-20b (`medium`) 70.5 and 63.5. In Czech, Qwen4 beats gpt-oss 40:5 (p < 0.0001). Details and caveats: [`multilingual/`](multilingual/README.md).
+The same 200 questions from MMLU-ProX-Lite in both languages, on 2026-12-28. Qwen4 oQ4e (`high`) scored 82.5 in English and 81.0 in Czech, ThinkingCap oQ5e (`high`) 82.5 and 83.5, gpt-oss-20b (`medium`) 70.5 and 63.5. In Czech, Qwen4 beats gpt-oss 40:5 and ThinkingCap beats it 45:5 (both p < 0.0001). ThinkingCap against Qwen4 is 11:6 (p = 0.33), so neither is proven better. Details and caveats: [`multilingual/`](multilingual/README.md).
 
 ## Tool calling
 

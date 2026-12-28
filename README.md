@@ -23,7 +23,7 @@ I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estim
 | [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
 | [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
 | [NemoChonk Nano 95B](https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp) (oQ3e) | **Great** (87) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | no data | **Great** (86 ᶜ) ² | 22 tok/s |
-| [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | no data | no data | 54–64 tok/s ³ |
+| [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | **Great** (83.5) | no data | 54–64 tok/s ³ |
 | [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
 
 ᶜ Community result from [omlx.ai](https://omlx.ai/benchmarks/intelligence), not measured by me. Everything else is my own run.
@@ -49,7 +49,7 @@ I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estim
 | Chinese | CMMLU, 100–300 questions | 85+ | 75–84 | 60–74 | below 60 |
 | Tool calling | [my own 30 cases](benchmarks/toolcall/README.md) | 28+ | 24–27 | 18–23 | below 18 |
 
-The thresholds are my choice. The Czech ones are lower than those for Knowledge because the questions are harder, and I set them after I had seen the two results. Czech and Chinese grades come from different tests, so do not compare them with each other. Neighbouring grades can be within noise: the coding gap between gpt-oss (82) and Qwen4 (76) is not statistically significant (p = 0.18), while the gap between NemoChonk (87) and Qwen4 is (p = 0.01). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
+The thresholds are my choice. The Czech ones are lower than those for Knowledge because the questions are harder, and I set them after I had seen the results of Qwen4 and gpt-oss. Czech and Chinese grades come from different tests, so do not compare them with each other. Neighbouring grades can be within noise: the coding gap between gpt-oss (82) and Qwen4 (76) is not statistically significant (p = 0.18), while the gap between NemoChonk (87) and Qwen4 is (p = 0.01). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
 
 ## The models
 
@@ -79,8 +79,8 @@ The thresholds are my choice. The Czech ones are lower than those for Knowledge 
 ### ThinkingCap Qwen4 Multilingual: Qwen4 with shorter thinking
 
 - **Size:** 41.9 GB download.
-- **Good for:** the same things as Qwen4, with 13–41% fewer tokens depending on the benchmark. I found no significant quality difference on four benchmarks.
-- **Watch out:** the name promises multilingual quality, but I have no data on that.
+- **Good for:** the same things as Qwen4, with 13–48% fewer tokens in total, depending on the benchmark. I found no significant quality difference on five benchmarks. One of them is in [English and Czech](benchmarks/multilingual/README.md): it scored 83.5 in Czech and Qwen4 81.0 (p = 0.33), with 34% fewer tokens in total. A typical answer was about a fifth shorter.
+- **Watch out:** the name promises multilingual quality, but in Czech I could not prove any gain over the original Qwen4, only shorter thinking. I have not tested other languages. The download is also 6.7 GB larger than Qwen4 oQ4e.
 - **License:** Apache 2.0. **Checked:** 2026-12-28.
 
 ### Uncensored variants
@@ -111,7 +111,7 @@ The links in the tables are MLX builds, made for Apple silicon. For other hardwa
 
 Methods, full results, data for every question and the scripts are in [`benchmarks/`](benchmarks/README.md).
 
-What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. For Czech I measured [understanding and knowledge](benchmarks/multilingual/README.md) of two models, not how well they write it.
+What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. For Czech I measured [understanding and knowledge](benchmarks/multilingual/README.md) of three models, not how well they write it.
 
 ## License
 

@@ -18,13 +18,13 @@ I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estim
 
 ## What each model is good at
 
-| Model | Coding | Knowledge | Truthfulness | Tool calling | Chinese | Throughput |
-|---|---|---|---|---|---|---|
-| [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (90 ᶜ) | 69 tok/s |
-| [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (74 ᶜ) ⁴ | 33 tok/s |
-| [NemoChonk Nano 95B](https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp) (oQ3e) | **Great** (87) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | **Great** (86 ᶜ) ² | 22 tok/s |
-| [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | no data | 54–64 tok/s ³ |
-| [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no comparable data ⁵ | 88 tok/s ³ |
+| Model | Coding | Knowledge | Truthfulness | Tool calling | Czech | Chinese | Throughput |
+|---|---|---|---|---|---|---|---|
+| [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
+| [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
+| [NemoChonk Nano 95B](https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp) (oQ3e) | **Great** (87) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | no data | **Great** (86 ᶜ) ² | 22 tok/s |
+| [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | no data | no data | 54–64 tok/s ³ |
+| [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
 
 ᶜ Community result from [omlx.ai](https://omlx.ai/benchmarks/intelligence), not measured by me. Everything else is my own run.
 
@@ -45,10 +45,11 @@ I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estim
 | Coding | LiveCodeBench, 100 problems | 80+ | 70–79 | 50–69 | below 50 |
 | Knowledge | MMLU, 1,000 questions | 88+ | 80–87 | 70–79 | below 70 |
 | Truthfulness | TruthfulQA, 817 questions | 90+ | 80–89 | 70–79 | below 70 |
+| Czech | [MMLU-ProX-Lite](benchmarks/multilingual/README.md), 200 questions | 80+ | 70–79 | 60–69 | below 60 |
 | Chinese | CMMLU, 100–300 questions | 85+ | 75–84 | 60–74 | below 60 |
 | Tool calling | [my own 30 cases](benchmarks/toolcall/README.md) | 28+ | 24–27 | 18–23 | below 18 |
 
-The thresholds are my choice. Neighbouring grades can be within noise: the coding gap between gpt-oss (82) and Qwen4 (76) is not statistically significant (p = 0.18), while the gap between NemoChonk (87) and Qwen4 is (p = 0.01). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
+The thresholds are my choice. The Czech ones are lower than those for Knowledge because the questions are harder, and I set them after I had seen the two results. Czech and Chinese grades come from different tests, so do not compare them with each other. Neighbouring grades can be within noise: the coding gap between gpt-oss (82) and Qwen4 (76) is not statistically significant (p = 0.18), while the gap between NemoChonk (87) and Qwen4 is (p = 0.01). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
 
 ## The models
 

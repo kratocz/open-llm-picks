@@ -1,0 +1,15 @@
+.DS_Store
+._*
+/.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+__pycache__/
+*.py[cod]
+.venv/
+.env
+# Raw server exports contain full benchmark questions; never commit them
+/raw/

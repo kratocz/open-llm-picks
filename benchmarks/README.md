@@ -1,0 +1,98 @@
+# Benchmarks
+
+Evidence behind the grades in the [main README](../README.md): how I measured, what came out, and how to check it.
+
+## Setup
+
+- MacBook Pro with M1 Max and 64 GB, oMLX 0.8.7 on 2026-12-19.
+- Benchmarks run by oMLX with its deterministic profile (temperature 0). oMLX picks the same questions for every model, so results can be paired.
+- An answer cut off by the token limit usually counts as wrong. The limit was 8,192 tokens, except LiveCodeBench: 16,384 for most models and 65,536 for gpt-oss.
+- Four questions ran in parallel. "Time per problem" is the total time divided by the number of problems, so a single answer took roughly four times as long.
+- Thinking differs between the days. On 2026-12-19 it was off, except gpt-oss with `low` effort. On 2026-12-24 gpt-oss ran with `medium`, the others with `high`. On 2026-12-25 everything ran with `high`.
+
+## Coding: LiveCodeBench, 100 problems
+
+With thinking (2026-12-24):
+
+| Model | Score | 95% interval | Cut off | Median tokens | Time per problem |
+|---|---|---|---|---|---|
+| NemoChonk Nano 95B oQ3e | 87 | 79–92 | 14 | 2,230 | 232 s ¹ |
+| gpt-oss-20b (`medium`) | 82 | 73–88 | 2 | 1,170 | 141 s |
+| Qwen4-35B-A3B oQ4e | 76 | 67–83 | 14 | 590 | 56 s |
+
+¹ The laptop slept for 98 minutes during this run. I subtracted that; the raw data has 291 s.
+
+Paired on the same problems: NemoChonk beats Qwen4 14:3 (p = 0.013). gpt-oss against Qwen4 is 10:4 (p = 0.18) and NemoChonk against gpt-oss 11:6 (p = 0.33), so neither is proven. The larger limit did not help gpt-oss much: with 16,384 tokens it would have scored 81.
+
+Without thinking, or `low` for gpt-oss (2026-12-19):
+
+| Model | Score | Within 2,000 tokens | Mean tokens | Time per problem |
+|---|---|---|---|---|
+| NemoChonk Nano 95B oQ3e | 86 | 65 | 2,735 | 121 s |
+| Qwen4 Uncensored oQ6e (vanch007) | 81 | 68 | 2,409 | 68 s |
+| gpt-oss-20b (`low`) | 75 | **75** | 545 | **13 s** |
+| Qwen4 Uncensored oQ4e (dsif2012) | 75 | 62 | 2,801 | 45 s |
+| Qwen4 Uncensored oQ6e (chickenscratch) | 74 | 63 | 2,810 | 86 s |
+| ThinkingCap Qwen4 oQ5e (two runs) | 72, 71 | 65, 63 | 1,369, 1,535 | 25 s, 24 s |
+| Qwen4-35B-A3B oQ6e | 71 | 59 | 3,204 | 61 s |
+| ThinkingCap Qwen4 oQ6e (two runs) | 69, 69 | 64, 64 | 1,407, 1,403 | 38 s, 38 s |
+| Qwen4 Uncensored oQ3e (dsif2012) | 69 | 61 | 2,684 | 41 s |
+| gpt-oss-20b Derestricted (`low`) | 68 | 67 | 554 | 15 s |
+| Qwen3.5-4B 4-bit | 37 | 37 | 4,793 | 55 s |
+
+"Within 2,000 tokens" counts the problems solved in at most 2,000 tokens. With a small budget, gpt-oss wins clearly: the others earn their lead by writing long answers to hard problems.
+
+The vanch007 build beat the original Qwen4 oQ6e 14:4 (p = 0.03). That is one of many pairs I compared, so treat it as a hint.
+
+## Knowledge and more code (2026-12-25, `high`)
+
+| Benchmark | Questions | Qwen4 oQ4e | Qwen4 Uncensored oQ4e (dsif2012) | ThinkingCap oQ5e |
+|---|---|---|---|---|
+| MMLU | 1,000 | 90.4 | 89.5 | 89.2 |
+| TruthfulQA | 817 | **94.4** | 87.1 | **93.9** |
+| HumanEval | 164 | 96.3 | 95.1 | 94.5 |
+| MBPP | 500 | 91.4 | 92.0 | 92.6 |
+| Mean tokens, MMLU / MBPP | | 167 / 1,068 | 283 / 1,084 | 101 / 825 |
+
+Only TruthfulQA separates them: the uncensored build loses to the original 13:72 and to ThinkingCap 15:70 (both p < 0.0001). All other pairs have p > 0.08. HumanEval and MBPP are close to their ceiling, so they cannot rank these models.
+
+ARC-Challenge (100 questions) did not separate models either: NemoChonk 96, Qwen4 95, gpt-oss 92.
+
+## Community results
+
+I did not measure everything myself. These come from [omlx.ai](https://omlx.ai/benchmarks/intelligence), where oMLX users upload their runs, as downloaded on 2026-12-20. They are self-reported. Values are medians with thinking on, and the number of runs is in brackets. Runs that scored 0% are left out as broken.
+
+| Benchmark | Qwen4 oQ4e | gpt-oss-20b MXFP4-Q8 | NemoChonk oQ4e |
+|---|---|---|---|
+| MMLU, 1,000 questions | 89.5 (3) | 82.9 (6) | 90.8 (3) |
+| MMLU-Pro, various sizes | 84 (10) | 69 (11) | 86 (13) |
+| TruthfulQA, 817 questions | 93.7 (2) | 79.5 (2) | 86.1 (2) |
+| CMMLU, Chinese | 90 (3) | 74 (3) ² | 86 (4) |
+| KMMLU, Korean | 73 (2) | 58 (1) | 79 (7) |
+| JMMLU, Japanese | 89 (1) | no data | 92 (3) |
+
+² From two other builds of gpt-oss-20b, not the MXFP4-Q8 one.
+
+My own Qwen4 results (90.4 on MMLU, 94.4 on TruthfulQA) agree with the community ones, which gives me some trust in the rest. The values used for Qwen4 Uncensored oQ6e (vanch007) are MMLU 87.6 and TruthfulQA 87.8, one run each.
+
+Qwen3.5-4B has no grade for knowledge, truthfulness or Chinese, because nearly all its runs were made without thinking: MMLU 64.8 (1,000 questions) and TruthfulQA 68.9 (817), one run each, and CMMLU 71 from two. Without thinking, Qwen4 oQ4e has a median of 74 on MMLU (7 runs) and 75 on CMMLU (1), so the gap is smaller than a comparison with the thinking runs would suggest. Its only MMLU-Pro run with thinking scored 68.5, level with gpt-oss-20b.
+
+## Tool calling
+
+A separate test of 30 cases with mock tools: [`toolcall/`](toolcall/README.md).
+
+## Data and scripts
+
+- [`data/runs.json`](data/runs.json): one record per run, with settings and totals.
+- [`data/results.jsonl`](data/results.jsonl): one line per question, with its id, verdict, token counts and time.
+- [`scripts/paired.py`](scripts/paired.py): scores, intervals, token budgets and exact McNemar tests.
+- [`scripts/export_omlx.py`](scripts/export_omlx.py): converts an oMLX export into the files above.
+
+The questions, reference answers and raw model outputs are left out on purpose. They belong to the benchmark authors, and publishing them again would help them leak into training data.
+
+Python 3 is enough, there is nothing to install:
+
+```bash
+python3 benchmarks/scripts/paired.py livecodebench 2026-12-24
+python3 benchmarks/scripts/paired.py truthfulqa
+```

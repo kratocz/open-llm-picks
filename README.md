@@ -1,0 +1,113 @@
+# open-llm-picks
+
+Open-weight LLMs I find worth running right now, with paired benchmarks of some of them. Tested on a 64 GB MacBook Pro.
+
+Find your memory size, then check what each model is good at. This is a personal selection, not a complete catalogue. Last updated 2026-12-28.
+
+## Which one should I run?
+
+| Your unified memory or VRAM | Start with | Why |
+|---|---|---|
+| Up to 12 GB | no pick yet | The only small model I measured, Qwen3.5-4B, is weak at coding. For chat it may be fine, I have not tested that. |
+| 16–24 GB | **gpt-oss-20b** | Great at coding and small. 16 GB is tight, 24 GB is comfortable. |
+| 32–48 GB | **gpt-oss-20b**, or **Qwen4-35B-A3B** if it fits | Qwen4 is a 35 GB download. On a Mac, oMLX can leave part of it on the SSD, and it then takes 22 GiB. |
+| 64 GB | **Qwen4-35B-A3B** as the default, **gpt-oss-20b** next to it for code | Their measured sizes add up to about 33 GiB. |
+| 64 GB, and you can wait | **NemoChonk Nano 95B** for hard coding problems | The best coding score here, but slow, and it needs nearly the whole machine. |
+
+I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estimate from those measurements. macOS also keeps part of unified memory away from the GPU, so leave some headroom.
+
+## What each model is good at
+
+| Model | Coding | Knowledge | Truthfulness | Tool calling | Chinese | Throughput |
+|---|---|---|---|---|---|---|
+| [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (90 ᶜ) | 69 tok/s |
+| [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (74 ᶜ) ⁴ | 33 tok/s |
+| [NemoChonk Nano 95B](https://huggingface.co/mlx-community/NemoChonk-Nano-95B-A7B-Preview-oQ3e-mtp) (oQ3e) | **Great** (87) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | **Great** (86 ᶜ) ² | 22 tok/s |
+| [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | no data | 54–64 tok/s ³ |
+| [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no comparable data ⁵ | 88 tok/s ³ |
+
+ᶜ Community result from [omlx.ai](https://omlx.ai/benchmarks/intelligence), not measured by me. Everything else is my own run.
+
+¹ With `reasoning_effort: medium`. With `high` it got stuck in loops, see below.
+
+² Measured on the larger oQ4e build of the same model.
+
+³ Measured without thinking. In coding that changed the score of the other models by only a few points.
+
+⁴ Measured on other builds of the same model.
+
+⁵ Only runs without thinking exist. Thinking raises these scores a lot (Qwen4 on MMLU: 74 without, 90 with), so a grade would be unfair. The raw numbers are in [`benchmarks/`](benchmarks/README.md).
+
+**How the grades work**
+
+| Column | Benchmark | Great | Good | Fair | Weak |
+|---|---|---|---|---|---|
+| Coding | LiveCodeBench, 100 problems | 80+ | 70–79 | 50–69 | below 50 |
+| Knowledge | MMLU, 1,000 questions | 88+ | 80–87 | 70–79 | below 70 |
+| Truthfulness | TruthfulQA, 817 questions | 90+ | 80–89 | 70–79 | below 70 |
+| Chinese | CMMLU, 100–300 questions | 85+ | 75–84 | 60–74 | below 60 |
+| Tool calling | [my own 30 cases](benchmarks/toolcall/README.md) | 28+ | 24–27 | 18–23 | below 18 |
+
+The thresholds are my choice. Neighbouring grades can be within noise: the coding gap between gpt-oss (82) and Qwen4 (76) is not statistically significant (p = 0.18), while the gap between NemoChonk (87) and Qwen4 is (p = 0.01). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
+
+## The models
+
+### Qwen4-35B-A3B: the all-rounder
+
+- **Size:** 35.2 GB download. In oMLX it takes 21.9 GiB with the n-gram tables left on the SSD.
+- **Good for:** general questions, facts, tool calling, long documents. A 200,000-token prompt ran on 64 GB with an uncensored build of the same model.
+- **Watch out:** on hard coding problems it often thinks past the token limit. That cut off 14 of 100 answers at 16,384 tokens.
+- **Which quantization:** oQ4e is enough. In community results, everything from oQ3e (30.9 GB) to oQ8e (62.1 GB) scores the same within noise.
+- **License:** Apache 2.0. **GGUF:** [unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF). **Checked:** 2026-12-28.
+
+### gpt-oss-20b: coding on little memory
+
+- **Size:** 12.1 GB download, 11.4 GiB in memory, plus up to about 3 GiB for its full 131,072-token context.
+- **Good for:** coding, agents and tools, and running next to another model.
+- **Watch out:** it is clearly weaker at facts than Qwen4. Languages look like a weak spot too: in community results it scores 74 in Chinese (Qwen4 90) and 58 in Korean (Qwen4 67 and 80, NemoChonk 79). The gpt-oss numbers come from only one to three runs.
+- **Set the effort to `medium`.** With `high`, 6 of my 30 tool-calling cases ran into the token limit; with `medium`, none did.
+- **License:** Apache 2.0. **GGUF:** [ggml-org](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF). **Checked:** 2026-12-28.
+
+### NemoChonk Nano 95B (Mistral 5 Nano Preview): hard problems, no hurry
+
+- **Size:** 50.0 GB download, 47.3 GiB in memory. On 64 GB nothing else fits next to it, and I limit its context to 32,768 tokens.
+- **Good for:** the hardest coding problems and general knowledge. It also has the most evidence for Chinese, Japanese and Korean.
+- **Watch out:** about four times slower than Qwen4 on the same 100 coding problems (6.4 hours against 1.6).
+- **License:** Mistral's own open-weight license, so read it before commercial use. **GGUF:** [unsloth](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF). **Checked:** 2026-12-28.
+
+### ThinkingCap Qwen4 Multilingual: Qwen4 with shorter thinking
+
+- **Size:** 41.9 GB download.
+- **Good for:** the same things as Qwen4, with 13–41% fewer tokens depending on the benchmark. I found no significant quality difference on four benchmarks.
+- **Watch out:** the name promises multilingual quality, but I have no data on that.
+- **License:** Apache 2.0. **Checked:** 2026-12-28.
+
+### Uncensored variants
+
+These refuse less. That has a price: the build I tested on TruthfulQA is measurably less truthful than the original.
+
+| Model | Download | Coding ³ | Knowledge | Truthfulness |
+|---|---|---|---|---|
+| [Qwen4 Uncensored oQ6e](https://huggingface.co/vanch007/Qwen4-35B-A3B-Uncensored-oQ6e-mtp) (vanch007) | 48.7 GB | Great (81) | Good (87.6 ᶜ) | Good (88 ᶜ) |
+| [Qwen4 Uncensored oQ4e](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) (dsif2012) | 35.2 GB | Good (75) | Great (89.5) | Good (87) |
+| [gpt-oss-20b Derestricted](https://huggingface.co/txgsync/gpt-oss-20b-Derestricted-mxfp4-mlx) | 13.8 GB | Fair (68 ⁶) | no data | no data |
+
+⁶ With `reasoning_effort: low`, where the original gpt-oss-20b scored 75.
+
+On the same 817 TruthfulQA questions, the original Qwen4 was right and the dsif2012 build wrong 72 times, and the reverse happened 13 times (p < 0.0001). Use the original for facts and an uncensored build only when the original refuses.
+
+### Tried and dropped
+
+- **Qwen3.5-4B:** 37 of 100 coding problems, and 27 answers ran into the token limit. Fast, but too weak for coding.
+- **ThinkingCap Qwen4 oQ6e:** no better than oQ5e (69 against 72 in coding) and slower.
+- **Qwen4 Uncensored oQ6e (chickenscratch):** the slowest of the Qwen4 builds, with no advantage over the vanch007 build.
+
+## Using a GPU instead of a Mac
+
+The links in the tables are MLX builds, made for Apple silicon. For other hardware use the GGUF links. I have not tested those files, and their sizes and scores can differ from the MLX builds. As a rough guide, a model runs at full speed only if the whole file and its context fit in VRAM.
+
+## Benchmarks
+
+Methods, full results, data for every question and the scripts are in [`benchmarks/`](benchmarks/README.md).
+
+What these numbers do not tell you: quality of writing, images, very long conversations, or most languages other than English. The tool-calling prompts are in Czech, but no benchmark here measures Czech itself.

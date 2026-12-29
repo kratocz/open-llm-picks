@@ -10,7 +10,7 @@ A short, opinionated list of open-weight LLMs worth running on your own hardware
 
 Python 3 standard library only, nothing to install.
 
-- Compare runs: `python3 benchmarks/scripts/paired.py livecodebench 2026-12-24`
+- Compare runs: `python3 benchmarks/scripts/paired.py livecodebench 2026-12-2` (all runs with thinking)
 - Add runs from oMLX: `python3 benchmarks/scripts/export_omlx.py benchmarks/data <export.json> --date YYYY-MM-DD --effort high`
 - Tool-calling test: see `benchmarks/toolcall/README.md`
 - Same questions in several languages: `python3 benchmarks/multilingual/prox_bench.py run raw/prox.jsonl --langs en,cs <model>[@effort]`, then `report`. The run file holds model answers and stays in `raw/`; publish only the output of `export`.

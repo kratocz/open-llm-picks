@@ -25,7 +25,7 @@ With thinking (2026-12-24, NemoChonk oQ2h on 2026-12-29):
 
 Paired on the same problems: NemoChonk oQ3e beats Qwen4 14:3 (p = 0.013). gpt-oss against Qwen4 is 10:4 (p = 0.18) and NemoChonk oQ3e against gpt-oss 11:6 (p = 0.33), so neither is proven. The larger limit did not help gpt-oss much: with 16,384 tokens it would have scored 81.
 
-The smaller NemoChonk build, oQ2h, is not measurably worse than oQ3e (2:5, p = 0.45) and finished the 100 problems in 2.3 hours instead of 6.4. With 100 problems, a loss of a few points could still go unnoticed. Its lead over Qwen4 is not proven (13:5, p = 0.10), and it is level with gpt-oss (11:9, p = 0.82). All 7 problems on which the two NemoChonk builds differ were cut off by the token limit in one of them.
+The smaller NemoChonk build, oQ2h, is not measurably worse than oQ3e (2:5, p = 0.45) and finished the 100 problems in 2.3 hours instead of 6.4. It wrote about as many tokens, so the gain is pure speed (59 against 22 tokens per second), probably because oQ3e barely fits into 64 GB. On a machine with more memory, expect a smaller gap. With 100 problems, a loss of a few points could still go unnoticed. Its lead over Qwen4 is not proven (13:5, p = 0.10), and it is level with gpt-oss (11:9, p = 0.82). All 7 problems on which the two NemoChonk builds differ were cut off by the token limit in one of them.
 
 Without thinking, or `low` for gpt-oss (2026-12-19):
 

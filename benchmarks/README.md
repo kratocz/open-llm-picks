@@ -4,25 +4,28 @@ Evidence behind the grades in the [main README](../README.md): how I measured, w
 
 ## Setup
 
-- MacBook Pro with M1 Max and 64 GB. oMLX was 0.8.7 on 2026-12-19 and 0.8.9 on 2026-12-28; I did not record the version on the days between.
+- MacBook Pro with M1 Max and 64 GB. oMLX was 0.8.7 on 2026-12-19 and 0.8.9 on 2026-12-28 and 29; I did not record the version on the days between.
 - Benchmarks run by oMLX with its deterministic profile (temperature 0). oMLX picks the same questions for every model, so results can be paired.
 - An answer cut off by the token limit usually counts as wrong. The limit was 8,192 tokens, except LiveCodeBench: 16,384 for most models and 65,536 for gpt-oss.
 - Four questions ran in parallel. "Time per problem" is the total time divided by the number of problems, so a single answer took roughly four times as long.
-- Thinking differs between the days. On 2026-12-19 it was off, except gpt-oss with `low` effort. On 2026-12-24 gpt-oss ran with `medium`, the others with `high`. On 2026-12-25 everything ran with `high`.
+- Thinking differs between the days. On 2026-12-19 it was off, except gpt-oss with `low` effort. On 2026-12-24 gpt-oss ran with `medium`, the others with `high`. On 2026-12-25 and 29 everything ran with `high`.
 
 ## Coding: LiveCodeBench, 100 problems
 
-With thinking (2026-12-24):
+With thinking (2026-12-24, NemoChonk oQ2h on 2026-12-29):
 
 | Model | Score | 95% interval | Cut off | Median tokens | Time per problem |
 |---|---|---|---|---|---|
 | NemoChonk Nano 95B oQ3e | 87 | 79–92 | 14 | 2,230 | 232 s ¹ |
+| NemoChonk Nano 95B [oQ2h](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) | 84 | 76–90 | 15 | 1,970 | 84 s |
 | gpt-oss-20b (`medium`) | 82 | 73–88 | 2 | 1,170 | 141 s |
 | Qwen4-35B-A3B oQ4e | 76 | 67–83 | 14 | 590 | 56 s |
 
 ¹ The laptop slept for 98 minutes during this run. I subtracted that; the raw data has 291 s.
 
-Paired on the same problems: NemoChonk beats Qwen4 14:3 (p = 0.013). gpt-oss against Qwen4 is 10:4 (p = 0.18) and NemoChonk against gpt-oss 11:6 (p = 0.33), so neither is proven. The larger limit did not help gpt-oss much: with 16,384 tokens it would have scored 81.
+Paired on the same problems: NemoChonk oQ3e beats Qwen4 14:3 (p = 0.013). gpt-oss against Qwen4 is 10:4 (p = 0.18) and NemoChonk oQ3e against gpt-oss 11:6 (p = 0.33), so neither is proven. The larger limit did not help gpt-oss much: with 16,384 tokens it would have scored 81.
+
+The smaller NemoChonk build, oQ2h, is not measurably worse than oQ3e (2:5, p = 0.45) and finished the 100 problems in 2.3 hours instead of 6.4. With 100 problems, a loss of a few points could still go unnoticed. Its lead over Qwen4 is not proven (13:5, p = 0.10), and it is level with gpt-oss (11:9, p = 0.82). All 7 problems on which the two NemoChonk builds differ were cut off by the token limit in one of them.
 
 Without thinking, or `low` for gpt-oss (2026-12-19):
 
@@ -97,6 +100,6 @@ The questions, reference answers and raw model outputs are left out on purpose. 
 Python 3 is enough, there is nothing to install:
 
 ```bash
-python3 benchmarks/scripts/paired.py livecodebench 2026-12-24
+python3 benchmarks/scripts/paired.py livecodebench 2026-12-2   # all runs with thinking
 python3 benchmarks/scripts/paired.py truthfulqa
 ```

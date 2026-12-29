@@ -432,5 +432,19 @@
   "max_tokens": 8192,
   "sampling": "deterministic",
   "time_s": 7328.4
+ },
+ {
+  "run": "2026-12-29/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp/livecodebench",
+  "date": "2026-12-29",
+  "model": "junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp",
+  "benchmark": "livecodebench",
+  "reasoning_effort": "high",
+  "questions": 100,
+  "questions_in_benchmark": 1054,
+  "correct": 84,
+  "truncated": 15,
+  "max_tokens": 16384,
+  "sampling": "deterministic",
+  "time_s": 8415.7
  }
 ]

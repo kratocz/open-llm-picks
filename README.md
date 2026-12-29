@@ -82,6 +82,7 @@ The thresholds are my choice. The Czech ones are lower than those for Knowledge 
 - **Size:** 41.9 GB download.
 - **Good for:** the same things as Qwen4, with 13–48% fewer tokens in total, depending on the benchmark. I found no significant quality difference on five benchmarks. One of them is in [English and Czech](benchmarks/multilingual/README.md): it scored 83.5 in Czech and Qwen4 81.0 (p = 0.33), with 34% fewer tokens in total. A typical answer was about a fifth shorter.
 - **Watch out:** the name promises multilingual quality, but in Czech I could not prove any gain over the original Qwen4, only shorter thinking. I have not tested other languages. The download is also 6.7 GB larger than Qwen4 oQ4e.
+- **Smaller build:** [oQ4e](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ4e-mtp) is a 35.2 GB download, the same as Qwen4 oQ4e. On the same 200 questions it scored 85.5 in English and 82.5 in Czech, not measurably different from oQ5e. I have not run the other benchmarks on it.
 - **License:** Apache 2.0. **Checked:** 2026-12-28.
 
 ### Uncensored variants

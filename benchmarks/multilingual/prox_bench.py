@@ -72,11 +72,12 @@ def extract(text):
     # Models sometimes translate the marker, which must not count against that language.
     found = re.findall(r"(?:ANSWER|Answer|ODPOVĚĎ|Odpověď|ANTWORT|Antwort)\s*:?[\s*_$(\[{\\a-z]*([A-J])(?![A-Za-z])", text or "")
     if not found:
-        # No marker: accept a bare letter, a boxed letter, or a bold letter in the last paragraph.
+        # No marker: accept a bare letter, a boxed letter, or a bold letter in the last paragraph or at the very start.
         text = (text or "").strip()
         found = (re.findall(r"^\W*([A-J])\W*$", text)
                  or re.findall(r"\\boxed\{\s*(?:\\text\{)?\s*([A-J])\s*\}", text)
-                 or re.findall(r"\*\*([A-J])(?:[.):][^*]*)?\*\*", text.split("\n\n")[-1]))
+                 or re.findall(r"\*\*([A-J])(?:[.):][^*]*)?\*\*", text.split("\n\n")[-1])
+                 or re.findall(r"^\*\*([A-J])(?:[.):][^*]*)?\*\*", text))
     return found[-1] if found else None
 
 

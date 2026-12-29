@@ -20,15 +20,25 @@ I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estim
 
 ## What each model is good at
 
-Each row is one exact build, and its ID ends with the quantization. Another quantization of the same model has a different size and can score differently.
+These are the exact builds I graded. Another quantization of the same model has a different size and can score differently.
 
-| Model | Download | Coding | Knowledge | Truthfulness | Tool calling | Czech | Chinese | Throughput |
-|---|---|---|---|---|---|---|---|---|
-| **Qwen4-35B-A3B**, oQ4e<br>[`mlx-community/Qwen4-35B-A3B-oQ4e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | 35.2 GB | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
-| **gpt-oss-20b**, MXFP4-Q8<br>[`mlx-community/gpt-oss-20b-MXFP4-Q8`](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) | 12.1 GB | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
-| **NemoChonk Nano 95B**, oQ2h<br>[`junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp`](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) | 38.7 GB | **Great** (84) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | Good (79.5) | **Great** (86 ᶜ) ² | 59 tok/s |
-| **ThinkingCap Qwen4 Multilingual**, oQ5e<br>[`KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp`](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) | 41.9 GB | Good (72 ³) | **Great** (89) | **Great** (94) | no data | **Great** (83.5) | no data | 54–64 tok/s ³ |
-| **Qwen3.5-4B**, 4-bit<br>[`mlx-community/Qwen3.5-4B-MLX-4bit`](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) | 3.1 GB | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
+| Model | Quantization | Download | Full model ID |
+|---|---|---|---|
+| Qwen4-35B-A3B | oQ4e | 35.2 GB | [`mlx-community/Qwen4-35B-A3B-oQ4e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
+| gpt-oss-20b | MXFP4-Q8 | 12.1 GB | [`mlx-community/gpt-oss-20b-MXFP4-Q8`](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) |
+| NemoChonk Nano 95B | oQ2h | 38.7 GB | [`junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp`](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) |
+| ThinkingCap Qwen4 Multilingual | oQ5e | 41.9 GB | [`KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp`](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) |
+| Qwen3.5-4B | 4-bit | 3.1 GB | [`mlx-community/Qwen3.5-4B-MLX-4bit`](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) |
+
+And their grades:
+
+| Model | Coding | Knowledge | Truthfulness | Tool calling | Czech | Chinese | Throughput |
+|---|---|---|---|---|---|---|---|
+| [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
+| [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4-Q8) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
+| [NemoChonk Nano 95B](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) (oQ2h) | **Great** (84) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | Good (79.5) | **Great** (86 ᶜ) ² | 59 tok/s |
+| [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | **Great** (83.5) | no data | 54–64 tok/s ³ |
+| [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
 
 ᶜ Community result from [omlx.ai](https://omlx.ai/benchmarks/intelligence), not measured by me. Everything else is my own run.
 

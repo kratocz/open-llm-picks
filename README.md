@@ -6,25 +6,29 @@ Find your memory size, then check what each model is good at. This is a personal
 
 ## Which one should I run?
 
+The quantization and the download size are in brackets. The full model IDs are in the next table.
+
 | Your unified memory or VRAM | Start with | Why |
 |---|---|---|
 | Up to 12 GB | no pick yet | The only small model I measured, Qwen3.5-4B, is weak at coding. For chat it may be fine, I have not tested that. |
-| 16–24 GB | **gpt-oss-20b** | Great at coding and small. 16 GB is tight, 24 GB is comfortable. |
-| 32–48 GB | **gpt-oss-20b**, or **Qwen4-35B-A3B** if it fits | Qwen4 is a 35 GB download. On a Mac, oMLX can leave part of it on the SSD, and it then takes 22 GiB. |
-| 64 GB | **Qwen4-35B-A3B** as the default, **gpt-oss-20b** next to it for code | Their measured sizes add up to about 33 GiB. |
-| 64 GB, and you can wait | **NemoChonk Nano 95B** (oQ2h) for hard coding problems | It scored 84 in coding against 76 for Qwen4, though that lead is not proven. It takes 36 GiB and longer to answer. |
+| 16–24 GB | **gpt-oss-20b** (MXFP4-Q8, 12.1 GB) | Great at coding and small. 16 GB is tight, 24 GB is comfortable. |
+| 32–48 GB | **gpt-oss-20b** (MXFP4-Q8, 12.1 GB), or **Qwen4-35B-A3B** (oQ4e, 35.2 GB) if it fits | On a Mac, oMLX can leave part of Qwen4 on the SSD, and it then takes 22 GiB of memory. |
+| 64 GB | **Qwen4-35B-A3B** (oQ4e, 35.2 GB) as the default, **gpt-oss-20b** (MXFP4-Q8, 12.1 GB) next to it for code | Their measured sizes in memory add up to about 33 GiB. |
+| 64 GB, and you can wait | **NemoChonk Nano 95B** (oQ2h, 38.7 GB) for hard coding problems | It scored 84 in coding against 76 for Qwen4, though that lead is not proven. It takes 36 GiB and longer to answer. |
 
 I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estimate from those measurements. macOS also keeps part of unified memory away from the GPU, so leave some headroom.
 
 ## What each model is good at
 
-| Model | Coding | Knowledge | Truthfulness | Tool calling | Czech | Chinese | Throughput |
-|---|---|---|---|---|---|---|---|
-| [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
-| [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
-| [NemoChonk Nano 95B](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) (oQ2h) | **Great** (84) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | Good (79.5) | **Great** (86 ᶜ) ² | 59 tok/s |
-| [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | **Great** (83.5) | no data | 54–64 tok/s ³ |
-| [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
+Each row is one exact build, and its ID ends with the quantization. Another quantization of the same model has a different size and can score differently.
+
+| Model | Download | Coding | Knowledge | Truthfulness | Tool calling | Czech | Chinese | Throughput |
+|---|---|---|---|---|---|---|---|---|
+| **Qwen4-35B-A3B**, oQ4e<br>[`mlx-community/Qwen4-35B-A3B-oQ4e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) | 35.2 GB | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
+| **gpt-oss-20b**, MXFP4-Q8<br>[`mlx-community/gpt-oss-20b-MXFP4-Q8`](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) | 12.1 GB | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
+| **NemoChonk Nano 95B**, oQ2h<br>[`junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp`](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) | 38.7 GB | **Great** (84) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | Good (79.5) | **Great** (86 ᶜ) ² | 59 tok/s |
+| **ThinkingCap Qwen4 Multilingual**, oQ5e<br>[`KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp`](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) | 41.9 GB | Good (72 ³) | **Great** (89) | **Great** (94) | no data | **Great** (83.5) | no data | 54–64 tok/s ³ |
+| **Qwen3.5-4B**, 4-bit<br>[`mlx-community/Qwen3.5-4B-MLX-4bit`](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) | 3.1 GB | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
 
 ᶜ Community result from [omlx.ai](https://omlx.ai/benchmarks/intelligence), not measured by me. Everything else is my own run.
 
@@ -91,9 +95,9 @@ These refuse less. That has a price: the build I tested on TruthfulQA is measura
 
 | Model | Download | Coding ³ | Knowledge | Truthfulness |
 |---|---|---|---|---|
-| [Qwen4 Uncensored oQ6e](https://huggingface.co/vanch007/Qwen4-35B-A3B-Uncensored-oQ6e-mtp) (vanch007) | 48.7 GB | Great (81) | Good (87.6 ᶜ) | Good (88 ᶜ) |
-| [Qwen4 Uncensored oQ4e](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) (dsif2012) | 35.2 GB | Good (75) | Great (89.5) | Good (87) |
-| [gpt-oss-20b Derestricted](https://huggingface.co/txgsync/gpt-oss-20b-Derestricted-mxfp4-mlx) | 13.8 GB | Fair (68 ⁶) | no data | no data |
+| **Qwen4 Uncensored**, oQ6e<br>[`vanch007/Qwen4-35B-A3B-Uncensored-oQ6e-mtp`](https://huggingface.co/vanch007/Qwen4-35B-A3B-Uncensored-oQ6e-mtp) | 48.7 GB | Great (81) | Good (87.6 ᶜ) | Good (88 ᶜ) |
+| **Qwen4 Uncensored**, oQ4e<br>[`dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp`](https://huggingface.co/dsif2012/Qwen4-35B-A3B-Uncensored-oQ4e-mtp) | 35.2 GB | Good (75) | Great (89.5) | Good (87) |
+| **gpt-oss-20b Derestricted**, MXFP4<br>[`txgsync/gpt-oss-20b-Derestricted-mxfp4-mlx`](https://huggingface.co/txgsync/gpt-oss-20b-Derestricted-mxfp4-mlx) | 13.8 GB | Fair (68 ⁶) | no data | no data |
 
 ⁶ With `reasoning_effort: low`, where the original gpt-oss-20b scored 75.
 

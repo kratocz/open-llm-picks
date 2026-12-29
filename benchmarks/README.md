@@ -8,11 +8,11 @@ Evidence behind the grades in the [main README](../README.md): how I measured, w
 - Benchmarks run by oMLX with its deterministic profile (temperature 0). oMLX picks the same questions for every model, so results can be paired.
 - An answer cut off by the token limit usually counts as wrong. The limit was 8,192 tokens, except LiveCodeBench: 16,384 for most models and 65,536 for gpt-oss.
 - Four questions ran in parallel. "Time per problem" is the total time divided by the number of problems, so a single answer took roughly four times as long.
-- Thinking differs between the days. On 2026-12-19 it was off, except gpt-oss with `low` effort. On 2026-12-24 gpt-oss ran with `medium`, the others with `high`. On 2026-12-25 and 29 everything ran with `high`.
+- Thinking differs between the days. On 2026-12-19 everything ran with `low` effort, except Qwen3.5-4B, which did not think at all. On 2026-12-24 gpt-oss ran with `medium`, the others with `high`. On 2026-12-25 and 29 everything ran with `high`.
 
 ## Coding: LiveCodeBench, 100 problems
 
-With thinking (2026-12-24, NemoChonk oQ2h on 2026-12-29):
+With `high` effort, or `medium` for gpt-oss (2026-12-24, NemoChonk oQ2h on 2026-12-29):
 
 | Model | Score | 95% interval | Cut off | Median tokens | Time per problem |
 |---|---|---|---|---|---|
@@ -27,7 +27,7 @@ Paired on the same problems: NemoChonk oQ3e beats Qwen4 14:3 (p = 0.013). gpt-os
 
 The smaller NemoChonk build, oQ2h, is not measurably worse than oQ3e (2:5, p = 0.45) and finished the 100 problems in 2.3 hours instead of 6.4. It wrote about as many tokens, so the gain is pure speed (59 against 22 tokens per second), probably because oQ3e barely fits into 64 GB. On a machine with more memory, expect a smaller gap. With 100 problems, a loss of a few points could still go unnoticed. Its lead over Qwen4 is not proven (13:5, p = 0.10), and it is level with gpt-oss (11:9, p = 0.82). All 7 problems on which the two NemoChonk builds differ were cut off by the token limit in one of them.
 
-Without thinking, or `low` for gpt-oss (2026-12-19):
+With `low` effort, Qwen3.5-4B without thinking (2026-12-19):
 
 | Model | Score | Within 2,000 tokens | Mean tokens | Time per problem |
 |---|---|---|---|---|
@@ -42,6 +42,8 @@ Without thinking, or `low` for gpt-oss (2026-12-19):
 | Qwen4 Uncensored oQ3e (dsif2012) | 69 | 61 | 2,684 | 41 s |
 | gpt-oss-20b Derestricted (`low`) | 68 | 67 | 554 | 15 s |
 | Qwen3.5-4B 4-bit | 37 | 37 | 4,793 | 55 s |
+
+**Correction, 2026-12-29:** I first published this table as "without thinking". oMLX was told to turn thinking off, but the Qwen4 models ignored that because an effort was set as well, and the NemoChonk template has no off switch. The prompt lengths show it: a Qwen4 prompt with thinking off is one token longer, and none of these were. The scores have not changed, only the label.
 
 "Within 2,000 tokens" counts the problems solved in at most 2,000 tokens. With a small budget, gpt-oss wins clearly: the others earn their lead by writing long answers to hard problems.
 
@@ -100,6 +102,6 @@ The questions, reference answers and raw model outputs are left out on purpose. 
 Python 3 is enough, there is nothing to install:
 
 ```bash
-python3 benchmarks/scripts/paired.py livecodebench 2026-12-2   # all runs with thinking
+python3 benchmarks/scripts/paired.py livecodebench 2026-12-2   # all runs with medium or high effort
 python3 benchmarks/scripts/paired.py truthfulqa
 ```

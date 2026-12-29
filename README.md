@@ -46,7 +46,7 @@ And their grades:
 
 ² Measured on the larger oQ4e build of the same model.
 
-³ Measured without thinking. In coding that changed the score of the other models by only a few points.
+³ Measured with `reasoning_effort: low`, Qwen3.5-4B without thinking. In coding, the effort changed the score of the other models by only a few points.
 
 ⁴ Measured on other builds of the same model.
 

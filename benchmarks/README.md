@@ -4,7 +4,7 @@ Evidence behind the grades in the [main README](../README.md): how I measured, w
 
 ## Setup
 
-- MacBook Pro with M1 Max and 64 GB. oMLX was 0.8.7 on 2026-12-19 and 0.8.9 on 2026-12-28 and 29; I did not record the version on the days between.
+- MacBook Pro with M1 Max and 64 GB. oMLX was 0.8.7 on 2026-12-19 and 20 and 0.8.9 from 2026-12-28 to 30; I did not record the version on the days between.
 - Benchmarks run by oMLX with its deterministic profile (temperature 0). oMLX picks the same questions for every model, so results can be paired.
 - An answer cut off by the token limit usually counts as wrong. The limit was 8,192 tokens, except LiveCodeBench: 16,384 for most models and 65,536 for gpt-oss.
 - Four questions ran in parallel. "Time per problem" is the total time divided by the number of problems, so a single answer took roughly four times as long.
@@ -44,6 +44,8 @@ I wrote down the comparisons between these two models before each run. Without t
 Thinking is not bad for Qwen3.6 as such. On the 55 problems where it finished in time, it solved 53, and without thinking 48. The limit is what costs it the score. I asked four easy cut-off problems again and read the output: the model was not stuck in a loop, it kept rewriting and checking a finished solution. Two of the four then fitted into the limit, so the score of 53 varies between runs even at temperature 0.
 
 Thinking was really off: Splash logged it for all 100 requests, and every Qwen4 prompt was one token longer than with `high`. The times compare a model together with its engine, because Qwen3.6 ran in Splash and Qwen4 in oMLX.
+
+**If you repeat this in oMLX 0.8.9:** a benchmark run overwrites the model's saved `enable_thinking` setting with the one used for the run, so check it afterwards ([issue 7281](https://github.com/jundot/omlx/issues/7281)).
 
 ### Low effort (2026-12-19)
 
@@ -109,6 +111,17 @@ The same 200 questions from MMLU-ProX-Lite in both languages, on 2026-12-28 and 
 ## Tool calling
 
 A separate test of 30 cases with mock tools: [`toolcall/`](toolcall/README.md).
+
+## N-gram tables on the SSD (2026-12-20)
+
+Qwen4 keeps large n-gram tables that oMLX can read from the SSD instead of holding them in memory (`qwen4_ple_ssd_offload`). I switched the setting off, on, off and on again, on Qwen4 Uncensored oQ6e (vanch007) in oMLX 0.8.7. Each round wrote 512 tokens three times, without thinking, and read two prompts:
+
+| Tables | Memory after loading | Writing, median of 3 (both rounds) | Reading a 4,128-token prompt (both rounds) |
+|---|---|---|---|
+| in memory | 45.6 GiB | 54.9 / 54.5 tok/s | 615 / 615 tok/s |
+| on the SSD | 28.9 GiB | 73.2 / 67.7 tok/s | 582 / 610 tok/s |
+
+It saved 16.7 GiB and was even faster. I do not know why; perhaps the 45.6 GiB were too close to the memory limit, so do not expect a speed-up on a smaller build. I did not check that both settings give exactly the same text. The script and the raw log were not kept.
 
 ## Data and scripts
 

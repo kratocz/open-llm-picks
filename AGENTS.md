@@ -29,6 +29,8 @@ Python 3 standard library only, nothing to install.
 ## Publishing a run made by oMLX
 
 1. Check in the output that thinking was really on or off, not only that it was requested. For Qwen4, a prompt with thinking off is one token longer than with an effort set; Splash logs `thinking on` or `thinking off` for every request.
+   - oMLX 0.8.9 overwrites the model's saved `enable_thinking` with the mode of the run ([issue 7281](https://github.com/jundot/omlx/issues/7281)), so note the settings before a run and restore them after it.
+   - oMLX keeps the results only in memory: save the export before it restarts. It uploads every run of 100 or more questions to omlx.ai by itself, and a run unloads all other models, so nobody should be using them.
 2. Export only the runs you want to add, with their `--date` and `--effort`. Use `off` without thinking and `on` for a model that thinks but has no effort levels.
 3. oMLX names a GGUF model after its file. Before exporting, rename `model_id` to `org--repo:QUANT`, for example `unsloth--Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL`, and confirm that the tested file is the one in that repository.
 4. Name the engine when it is not oMLX itself, because the times then compare a model together with its engine.

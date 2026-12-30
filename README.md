@@ -14,6 +14,7 @@ The quantization and the download size are in brackets. The full model IDs are i
 | 16–24 GB | **gpt-oss-20b** (MXFP4-Q8, 12.1 GB) | Great at coding and small. 16 GB is tight, 24 GB is comfortable. |
 | 32–48 GB | **gpt-oss-20b** (MXFP4-Q8, 12.1 GB), or **Qwen4-35B-A3B** (oQ4e, 35.2 GB) if it fits | On a Mac, oMLX can leave part of Qwen4 on the SSD, and it then takes 22 GiB of memory. |
 | 64 GB | **Qwen4-35B-A3B** (oQ4e, 35.2 GB) as the default, **gpt-oss-20b** (MXFP4-Q8, 12.1 GB) next to it for code | Their measured sizes in memory add up to about 33 GiB. |
+| 64 GB, for quick coding answers | **Qwen3.6-35B-A3B** (UD-Q4_K_XL, 22.9 GB) with thinking off | It scored 83 in coding and was the fastest per problem. It needs the Splash engine, and on M1 and M2 an unofficial port of it. I have tested it only on short coding problems. |
 | 64 GB, and you can wait | **NemoChonk Nano 95B** (oQ2h, 38.7 GB) for hard coding problems | It scored 84 in coding against 76 for Qwen4, though that lead is not proven. It takes 36 GiB and longer to answer. |
 
 I measured memory only on a 64 GB M1 Max. The advice for other sizes is an estimate from those measurements. macOS also keeps part of unified memory away from the GPU, so leave some headroom.
@@ -90,7 +91,7 @@ The thresholds are my choice. The Czech ones are lower than those for Knowledge 
 ### Qwen3.6-35B-A3B: fast coding without thinking
 
 - **Why it is here:** with thinking off it solved 83 of 100 coding problems at 7 seconds per problem with four running at once, the fastest result in this list. Qwen4 without thinking solved 66 (23:6 on the same problems, p = 0.002).
-- **Size:** 22.9 GB download, plus 1.05 GB for the draft model that speeds it up. oMLX counts 28 GiB in memory.
+- **Size:** 22.9 GB download, plus 1.05 GB for the draft model that speeds it up. oMLX counts 28 GiB in memory, including its full 256K context. That is probably too much for a 32 GB Mac, because macOS lets the GPU use only part of the memory.
 - **Good for:** short, self-contained coding problems. I have not graded anything else, so I cannot say how it does on facts, tools, larger projects or Czech.
 - **Turn thinking off.** With thinking on it scored 53, because 45 answers ran into the limit of 16,384 tokens. It often has the solution early and then keeps rewriting and checking it. The chat template has no effort levels, only on and off (`enable_thinking: false`).
 - **Watch out:** the speed comes from [Splash](https://github.com/incoai/splash), a separate engine that oMLX starts for GGUF files. The official version needs an M3 or newer. On my M1 Max I built the port [paperniuk/splash](https://github.com/paperniuk/splash) from source and run it without internet access. In plain `llama.cpp`, without a draft model, the same file wrote code at 36 tokens per second instead of 178 in a single chat.

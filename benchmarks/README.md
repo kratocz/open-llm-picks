@@ -123,6 +123,20 @@ Qwen4 keeps large n-gram tables that oMLX can read from the SSD instead of holdi
 
 It saved 16.7 GiB and was even faster. I do not know why; perhaps the 45.6 GiB were too close to the memory limit, so do not expect a speed-up on a smaller build. I did not check that both settings give exactly the same text. The script and the raw log were not kept.
 
+## Expert offload (2026-12-30)
+
+oMLX can keep only a part of a model's experts in memory and read the others from the SSD when they are needed (`moe_expert_offload_enabled` and `moe_expert_offload_resident_fraction`). I measured Qwen4-35B-A3B oQ4e in oMLX 0.8.9, with Lightning MTP on, the n-gram tables on the SSD and one request at a time. Each setting wrote two answers of 300 tokens at temperature 0 and read one prompt of about 3,000 tokens:
+
+| Experts in memory | Memory after loading | Writing | Reading the prompt |
+|---|---|---|---|
+| all | 21.1 GiB | 78.0 / 72.3 tok/s | 747 tok/s |
+| 25% | 8.4 GiB | 17.1 / 18.2 tok/s | 468 tok/s |
+| 12.5% | 6.3 GiB | 12.9 / 12.7 tok/s | 445 tok/s |
+
+Both answers were the same in all three settings, so offload changed only the speed. It is a short test with one run per setting.
+
+These numbers flatter offload. All experts of this model take 18 GB, and macOS kept them in the memory that was still free, so almost nothing was read from the SSD while the model was writing. On a machine with less memory, or with a model larger than the memory, the SSD decides the speed.
+
 ## Data and scripts
 
 - [`data/runs.json`](data/runs.json): one record per run, with settings and totals. `reasoning_effort` is `on` for a model that thinks but has no levels, and `off` without thinking.

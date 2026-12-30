@@ -2,7 +2,7 @@
 
 Open-weight LLMs I find worth running right now, with paired benchmarks of some of them. Tested on a 64 GB MacBook Pro.
 
-Find your memory size, then check what each model is good at. This is a personal selection, not a complete catalogue. Last updated 2026-12-29.
+Find your memory size, then check what each model is good at. This is a personal selection, not a complete catalogue. Last updated 2026-12-30.
 
 ## Which one should I run?
 
@@ -26,6 +26,7 @@ These are the exact builds I graded. Another quantization of the same model has 
 |---|---|---|---|
 | Qwen4-35B-A3B | oQ4e | 35.2 GB | [`mlx-community/Qwen4-35B-A3B-oQ4e-mtp`](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) |
 | gpt-oss-20b | MXFP4-Q8 | 12.1 GB | [`mlx-community/gpt-oss-20b-MXFP4-Q8`](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) |
+| Qwen3.6-35B-A3B | UD-Q4_K_XL (GGUF) | 22.9 GB | [`unsloth/Qwen3.6-35B-A3B-MTP-GGUF`](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF) |
 | NemoChonk Nano 95B | oQ2h | 38.7 GB | [`junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp`](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) |
 | ThinkingCap Qwen4 Multilingual | oQ5e | 41.9 GB | [`KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp`](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) |
 | Qwen3.5-4B | 4-bit | 3.1 GB | [`mlx-community/Qwen3.5-4B-MLX-4bit`](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) |
@@ -36,6 +37,7 @@ And their grades:
 |---|---|---|---|---|---|---|---|
 | [Qwen4-35B-A3B](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) (oQ4e) | Good (76) | **Great** (90) | **Great** (94) | **Great** (30/30) | **Great** (81) | **Great** (90 ᶜ) | 69 tok/s |
 | [gpt-oss-20b](https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8) (MXFP4-Q8) | **Great** (82) | Good (83 ᶜ) | Fair (79.5 ᶜ) | **Great** (30/30) ¹ | Fair (63.5) | Fair (74 ᶜ) ⁴ | 33 tok/s |
+| [Qwen3.6-35B-A3B](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-MTP-GGUF) (UD-Q4_K_XL) | **Great** (83 ⁷) | no data | no data | no data | no data | no data | 165 tok/s ⁷ |
 | [NemoChonk Nano 95B](https://huggingface.co/junmo-k/NemoChonk-Nano-95B-A7B-Preview-oQ2h-mtp) (oQ2h) | **Great** (84) | **Great** (91 ᶜ) ² | Good (86 ᶜ) ² | no data | Good (79.5) | **Great** (86 ᶜ) ² | 59 tok/s |
 | [ThinkingCap Qwen4 Multilingual](https://huggingface.co/KeyAI-LLM/ThinkingCap-Qwen4-35B-A3B-Multilingual-oQ5e-mtp) (oQ5e) | Good (72 ³) | **Great** (89) | **Great** (94) | no data | **Great** (83.5) | no data | 54–64 tok/s ³ |
 | [Qwen3.5-4B](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) (4-bit) | Weak (37 ³) | no comparable data ⁵ | no comparable data ⁵ | no data | no data | no comparable data ⁵ | 88 tok/s ³ |
@@ -52,6 +54,8 @@ And their grades:
 
 ⁵ Only runs without thinking exist. Thinking raises these scores a lot (Qwen4 on MMLU: 74 without, 90 with), so a grade would be unfair. The raw numbers are in [`benchmarks/`](benchmarks/README.md).
 
+⁷ Without thinking, in the Splash engine. With thinking it scored only 53. Qwen4 without thinking scored 66.
+
 **How the grades work**
 
 | Column | Benchmark | Great | Good | Fair | Weak |
@@ -63,7 +67,7 @@ And their grades:
 | Chinese | CMMLU, 100–300 questions | 85+ | 75–84 | 60–74 | below 60 |
 | Tool calling | [my own 30 cases](benchmarks/toolcall/README.md) | 28+ | 24–27 | 18–23 | below 18 |
 
-The thresholds are my choice. The Czech ones are lower than those for Knowledge because the questions are harder, and I set them after I had seen the results of Qwen4 and gpt-oss. Czech and Chinese grades come from different tests, so do not compare them with each other. Neighbouring grades can be within noise: in Czech, NemoChonk (79.5) and Qwen4 (81) are not measurably different (p = 0.68). In coding, the leads of gpt-oss (82) and NemoChonk (84) over Qwen4 (76) are not statistically significant either (p = 0.18 and p = 0.10). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
+The thresholds are my choice. The Czech ones are lower than those for Knowledge because the questions are harder, and I set them after I had seen the results of Qwen4 and gpt-oss. Czech and Chinese grades come from different tests, so do not compare them with each other. Neighbouring grades can be within noise: in Czech, NemoChonk (79.5) and Qwen4 (81) are not measurably different (p = 0.68). In coding, the leads of gpt-oss (82) and NemoChonk (84) over Qwen4 (76) are not statistically significant either (p = 0.18 and p = 0.10), and neither is that of Qwen3.6 without thinking (83, p = 0.19). Throughput is output tokens divided by total time on LiveCodeBench, on an M1 Max with four problems running at once. A single chat will see a different speed. More tokens per second does not mean a faster answer either, because the models write very different amounts.
 
 ## The models
 
@@ -71,7 +75,7 @@ The thresholds are my choice. The Czech ones are lower than those for Knowledge 
 
 - **Size:** 35.2 GB download. In oMLX it takes 21.9 GiB with the n-gram tables left on the SSD.
 - **Good for:** general questions, facts, tool calling, long documents, and questions in Czech, where it scored about the same as in English. A 200,000-token prompt ran on 64 GB with an uncensored build of the same model.
-- **Watch out:** on hard coding problems it often thinks past the token limit. That cut off 14 of 100 answers at 16,384 tokens.
+- **Watch out:** on hard coding problems it often thinks past the token limit. That cut off 14 of 100 answers at 16,384 tokens. Turning thinking off makes it more than four times faster on those problems, but it then solved 66 instead of 76 (p = 0.10, so the loss is not proven).
 - **Which quantization:** oQ4e is enough. In community results, everything from oQ3e (30.9 GB) to oQ8e (62.1 GB) scores the same within noise.
 - **License:** Apache 2.0. **GGUF:** [unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF). **Checked:** 2026-12-28.
 
@@ -82,6 +86,15 @@ The thresholds are my choice. The Czech ones are lower than those for Knowledge 
 - **Watch out:** it is clearly weaker at facts than Qwen4. Languages look like a weak spot too. On the same 200 questions it scored 70.5 in English and 63.5 in Czech, while Qwen4 scored 82.5 and 81.0 ([details](benchmarks/multilingual/README.md)). In community results it scores 74 in Chinese (Qwen4 90) and 58 in Korean (Qwen4 67 and 80, NemoChonk 79). The community numbers for gpt-oss come from only one to three runs.
 - **Set the effort to `medium`.** With `high`, 6 of my 30 tool-calling cases ran into the token limit; with `medium`, none did.
 - **License:** Apache 2.0. **GGUF:** [ggml-org](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF). **Checked:** 2026-12-28.
+
+### Qwen3.6-35B-A3B: fast coding without thinking
+
+- **Why it is here:** with thinking off it solved 83 of 100 coding problems at 7 seconds per problem with four running at once, the fastest result in this list. Qwen4 without thinking solved 66 (23:6 on the same problems, p = 0.002).
+- **Size:** 22.9 GB download, plus 1.05 GB for the draft model that speeds it up. oMLX counts 28 GiB in memory.
+- **Good for:** short, self-contained coding problems. I have not graded anything else, so I cannot say how it does on facts, tools, larger projects or Czech.
+- **Turn thinking off.** With thinking on it scored 53, because 45 answers ran into the limit of 16,384 tokens. It often has the solution early and then keeps rewriting and checking it. The chat template has no effort levels, only on and off (`enable_thinking: false`).
+- **Watch out:** the speed comes from [Splash](https://github.com/incoai/splash), a separate engine that oMLX starts for GGUF files. The official version needs an M3 or newer. On my M1 Max I built the port [paperniuk/splash](https://github.com/paperniuk/splash) from source and run it without internet access. In plain `llama.cpp`, without a draft model, the same file wrote code at 36 tokens per second instead of 178 in a single chat.
+- **License:** Apache 2.0. **Checked:** 2026-12-30.
 
 ### NemoChonk Nano 95B (Mistral 5 Nano Preview): hard problems, no hurry
 
@@ -124,7 +137,7 @@ On the same 817 TruthfulQA questions, the original Qwen4 was right and the dsif2
 
 ## Using a GPU instead of a Mac
 
-The links in the tables are MLX builds, made for Apple silicon. For other hardware use the GGUF links. I have not tested those files, and their sizes and scores can differ from the MLX builds. As a rough guide, a model runs at full speed only if the whole file and its context fit in VRAM.
+The links in the tables are MLX builds, made for Apple silicon, except Qwen3.6, which is a GGUF file. For other hardware use the GGUF links. I have not tested the other GGUF files, and their sizes and scores can differ from the MLX builds. As a rough guide, a model runs at full speed only if the whole file and its context fit in VRAM.
 
 ## Benchmarks
 

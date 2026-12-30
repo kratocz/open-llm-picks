@@ -8,7 +8,8 @@ Evidence behind the grades in the [main README](../README.md): how I measured, w
 - Benchmarks run by oMLX with its deterministic profile (temperature 0). oMLX picks the same questions for every model, so results can be paired.
 - An answer cut off by the token limit usually counts as wrong. The limit was 8,192 tokens, except LiveCodeBench: 16,384 for most models and 65,536 for gpt-oss.
 - Four questions ran in parallel. "Time per problem" is the total time divided by the number of problems, so a single answer took roughly four times as long.
-- Thinking differs between the days. On 2026-12-19 everything ran with `low` effort, except Qwen3.5-4B, which did not think at all. On 2026-12-24 gpt-oss ran with `medium`, the others with `high`. On 2026-12-25 and 29 everything ran with `high`.
+- Thinking differs between the days. On 2026-12-19 everything ran with `low` effort, except Qwen3.5-4B, which did not think at all. On 2026-12-24 gpt-oss ran with `medium`, the others with `high`. On 2026-12-25 and 29 everything ran with `high`. On 2026-12-30 I compared thinking on and off.
+- Qwen3.6 is a GGUF file and ran in the external engine Splash (port for M1, 1.9.2-m1.1) with the draft model `incoai/Qwen3.6-35B-A3B-DFlash2`. All other models ran in oMLX itself.
 
 ## Coding: LiveCodeBench, 100 problems
 
@@ -27,7 +28,26 @@ Paired on the same problems: NemoChonk oQ3e beats Qwen4 14:3 (p = 0.013). gpt-os
 
 The smaller NemoChonk build, oQ2h, is not measurably worse than oQ3e (2:5, p = 0.45) and finished the 100 problems in 2.3 hours instead of 6.4. It wrote about as many tokens, so the gain is pure speed (59 against 22 tokens per second), probably because oQ3e barely fits into 64 GB. On a machine with more memory, expect a smaller gap. With 100 problems, a loss of a few points could still go unnoticed. Its lead over Qwen4 is not proven (13:5, p = 0.10), and it is level with gpt-oss (11:9, p = 0.82). All 7 problems on which the two NemoChonk builds differ were cut off by the token limit in one of them.
 
-With `low` effort, Qwen3.5-4B without thinking (2026-12-19):
+### Thinking on and off (2026-12-30)
+
+The same 100 problems and the same limit of 16,384 tokens:
+
+| Model | Thinking | Score | 95% interval | Cut off | Within 2,000 tokens | Median / mean tokens | Time per problem |
+|---|---|---|---|---|---|---|---|
+| Qwen3.6-35B-A3B UD-Q4_K_XL | off | **83** | 74–89 | 0 | 69 | 519 / 1,146 | **7 s** |
+| Qwen4-35B-A3B oQ4e | `high` (2026-12-24) | 76 | 67–83 | 14 | 64 | 590 / 3,852 | 56 s |
+| Qwen4-35B-A3B oQ4e | off | 66 | 56–75 | 2 | 64 | 423 / 916 | 12 s |
+| Qwen3.6-35B-A3B UD-Q4_K_XL | on | 53 | 43–62 | 45 | 3 | 13,498 / 11,777 | 94 s |
+
+I wrote down the comparisons between these two models before each run. Without thinking, Qwen3.6 beats Qwen4 23:6 (p = 0.002). For Qwen3.6, thinking off beats thinking on 35:5 (p < 0.0001). For Qwen4 it points the other way, 10:20, but that is not proven (p = 0.10). Qwen3.6 without thinking against Qwen4 with `high` is 14:7 (p = 0.19), also not proven. I added two comparisons afterwards: against gpt-oss with `medium` (11:10) and NemoChonk oQ2h with `high` (6:7), no difference is proven either (both p = 1.0).
+
+Thinking is not bad for Qwen3.6 as such. On the 55 problems where it finished in time, it solved 53, and without thinking 48. The limit is what costs it the score. I asked four easy cut-off problems again and read the output: the model was not stuck in a loop, it kept rewriting and checking a finished solution. Two of the four then fitted into the limit, so the score of 53 varies between runs even at temperature 0.
+
+Thinking was really off: Splash logged it for all 100 requests, and every Qwen4 prompt was one token longer than with `high`. The times compare a model together with its engine, because Qwen3.6 ran in Splash and Qwen4 in oMLX.
+
+### Low effort (2026-12-19)
+
+With `low` effort, Qwen3.5-4B without thinking:
 
 | Model | Score | Within 2,000 tokens | Mean tokens | Time per problem |
 |---|---|---|---|---|
@@ -92,7 +112,7 @@ A separate test of 30 cases with mock tools: [`toolcall/`](toolcall/README.md).
 
 ## Data and scripts
 
-- [`data/runs.json`](data/runs.json): one record per run, with settings and totals.
+- [`data/runs.json`](data/runs.json): one record per run, with settings and totals. `reasoning_effort` is `on` for a model that thinks but has no levels, and `off` without thinking.
 - [`data/results.jsonl`](data/results.jsonl): one line per question, with its id, verdict, token counts and time.
 - [`scripts/paired.py`](scripts/paired.py): scores, intervals, token budgets and exact McNemar tests.
 - [`scripts/export_omlx.py`](scripts/export_omlx.py): converts an oMLX export into the files above.

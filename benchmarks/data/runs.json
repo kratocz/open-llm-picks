@@ -446,5 +446,47 @@
   "max_tokens": 16384,
   "sampling": "deterministic",
   "time_s": 8415.7
+ },
+ {
+  "run": "2026-12-30/unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL/livecodebench",
+  "date": "2026-12-30",
+  "model": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL",
+  "benchmark": "livecodebench",
+  "reasoning_effort": "off",
+  "questions": 100,
+  "questions_in_benchmark": 1054,
+  "correct": 83,
+  "truncated": 0,
+  "max_tokens": 16384,
+  "sampling": "deterministic",
+  "time_s": 695.8
+ },
+ {
+  "run": "2026-12-30/unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL/livecodebench#2",
+  "date": "2026-12-30",
+  "model": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL",
+  "benchmark": "livecodebench",
+  "reasoning_effort": "on",
+  "questions": 100,
+  "questions_in_benchmark": 1054,
+  "correct": 53,
+  "truncated": 45,
+  "max_tokens": 16384,
+  "sampling": "deterministic",
+  "time_s": 9429.9
+ },
+ {
+  "run": "2026-12-30/mlx-community/Qwen4-35B-A3B-oQ4e-mtp/livecodebench",
+  "date": "2026-12-30",
+  "model": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+  "benchmark": "livecodebench",
+  "reasoning_effort": "off",
+  "questions": 100,
+  "questions_in_benchmark": 1054,
+  "correct": 66,
+  "truncated": 2,
+  "max_tokens": 16384,
+  "sampling": "deterministic",
+  "time_s": 1227.1
  }
 ]
